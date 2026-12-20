@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destila take-home · Full Stack Engineer</title>
+<style>
+:root{--brand:#C45C26;--brand-h:#A84B1F;--brand-soft:#F2DBCC;--tan:#D4A574;--canvas:#F7F7F5;--s1:#FFFFFF;--s2:#F0F0F0;--s3:#E7E5E4;--inv:#1A1A1A;--ink:#1A1A1A;--muted:#6B6B6B;--subtle:#9A9A9A;--hair:rgba(26,26,26,.08);--hair2:rgba(26,26,26,.16);--ok:#3D7A3D;--warn:#C49426;
+--ring:0 0 0 1px var(--hair);--card:0 0 0 1px var(--hair),0 1px 2px rgba(26,26,26,.04),0 4px 12px rgba(26,26,26,.04);
+--f:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 var(--f);letter-spacing:-.05px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--s2);padding:1px 6px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--hair)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto}
+nav.top b{font-weight:650;letter-spacing:-.3px;white-space:nowrap}nav.top b i{font-style:normal;color:var(--brand)}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}nav.top a:hover,nav.top a.on{color:var(--ink)}
+header.hero{background:var(--inv);color:#F7F7F5;padding:72px 0 64px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(196,92,38,.45),transparent 65%)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);font-weight:600}
+h1{font-size:56px;line-height:1.05;letter-spacing:-2.2px;margin:14px 0 18px;font-weight:650;max-width:860px}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{font-size:20px;line-height:1.5;color:#CFCDC9;max-width:760px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px;position:relative;z-index:1}
+.glance div{background:rgba(247,247,245,.06);box-shadow:0 0 0 1px rgba(247,247,245,.1);border-radius:12px;padding:16px 18px}
+.glance small{display:block;color:#A8A6A2;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.glance strong{font-size:20px;letter-spacing:-.4px;font-weight:600}
+section{padding:72px 0 8px}
+h2{font-size:36px;letter-spacing:-1.2px;line-height:1.15;margin:6px 0 10px;font-weight:650}
+h3{font-size:20px;letter-spacing:-.4px;margin:0 0 6px;font-weight:600}
+.num{font-family:var(--mono);color:var(--brand);font-size:13px;letter-spacing:.06em}
+.sub{color:var(--muted);font-size:18px;max-width:780px;margin:0 0 28px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--s1);border-radius:14px;box-shadow:var(--card);padding:22px 22px 20px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-h);display:grid;place-items:center;font-weight:700;margin-bottom:14px;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--s2);color:var(--muted);margin:0 6px 6px 0}
+.pill.b{background:var(--brand-soft);color:var(--brand-h)}.pill.d{background:var(--inv);color:#F7F7F5}
+.callout{background:var(--brand-soft);border-radius:14px;padding:18px 22px;color:#5a2a10;margin:22px 0}
+.callout b{color:var(--brand-h)}
+.dark{background:var(--inv);color:#F7F7F5;border-radius:18px;padding:30px}
+.dark p{color:#CFCDC9}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 6px}
+.flow .st{flex:1;min-width:150px;background:var(--s1);box-shadow:var(--card);border-radius:12px;padding:14px 16px;position:relative}
+.flow .st small{color:var(--subtle);font-size:12px;display:block}
+.flow .ar{display:grid;place-items:center;color:var(--brand);font-size:22px;padding:0 8px}
+.flow .st.hl{box-shadow:0 0 0 2px var(--brand),0 4px 14px rgba(196,92,38,.15)}
+/* triples */
+.trip{font-family:var(--mono);font-size:13.5px;background:#0F0F0F;color:#E9E7E3;border-radius:12px;padding:18px 20px;line-height:1.9;overflow-x:auto}
+.trip .n{color:#F2C4A6}.trip .r{color:#9A9A9A}.trip .c{color:#7FB27F}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--s3)}
+td{padding:10px 12px;border-bottom:1px solid var(--s3);vertical-align:top}
+tr:last-child td{border-bottom:0}
+details{background:var(--s1);border-radius:12px;box-shadow:var(--card);margin:0 0 10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--muted);font-weight:400;font-size:14px}
+summary:after{content:"+";color:var(--brand);font-weight:700}details[open] summary:after{content:"−"}
+details .in{padding:0 18px 16px}
+/* tree */
+.tree{font-family:var(--mono);font-size:13.5px;background:var(--s1);box-shadow:var(--card);border-radius:14px;padding:20px 22px;line-height:1.85;white-space:pre;overflow-x:auto}
+.tree .k{color:var(--brand-h);font-weight:600}.tree .m{color:var(--subtle)}
+/* scoring */
+.score{display:grid;grid-template-columns:230px 1fr 54px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--s3)}
+.score:last-child{border-bottom:0}
+.bar{height:10px;background:var(--s2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.score .pts{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.score small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+/* questions */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{font:inherit;font-size:13px;border:0;background:var(--s1);box-shadow:var(--ring);padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.chips button.on{background:var(--inv);color:#F7F7F5;box-shadow:none}
+.q{background:var(--s1);border-radius:14px;box-shadow:var(--card);padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.q .no{grid-row:span 3;width:36px;height:36px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-weight:650;font-family:var(--mono);font-size:13px}
+.q .qq{font-weight:600;font-size:16.5px;letter-spacing:-.2px}
+.q .aa{color:#3a3a3a;font-size:15px;border-left:3px solid var(--brand);padding:2px 0 2px 12px;margin-top:6px}
+.q .src{color:var(--subtle);font-size:13px;margin-top:4px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
+.tl:before{content:"";position:absolute;left:8%;right:8%;top:17px;height:2px;background:var(--s3)}
+.tl div{text-align:center;position:relative;padding:0 8px}
+.tl b{display:grid;place-items:center;margin:0 auto 10px;width:36px;height:36px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--brand);color:var(--brand-h);font-size:13px;position:relative}
+.tl strong{display:block;font-size:15px}.tl small{color:var(--muted);font-size:13px}
+.do,.dont{border-radius:14px;padding:20px 22px}
+.do{background:#EAF1EA}.dont{background:#F6E7DE}
+.do h3{color:var(--ok)}.dont h3{color:var(--brand-h)}
+.do ul,.dont ul{margin:8px 0 0;padding-left:18px}.do li,.dont li{margin:4px 0;font-size:15px}
+footer{padding:64px 0 80px;color:var(--subtle);font-size:14px}
+@media(max-width:860px){h1{font-size:40px}.glance,.g4,.g3,.g2,.tl{grid-template-columns:1fr 1fr}.score{grid-template-columns:1fr 50px}.score .bar{grid-column:1/-1;order:3}.flow .ar{display:none}.flow{gap:10px}}
+@media print{nav.top{display:none}header.hero{padding:32px 0}section{padding:28px 0 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+<b>Destila <i>·</i> Full Stack take-home</b>
+<a href="#idea">The problem</a><a href="#primer">Factory primer</a><a href="#gets">What you get</a><a href="#build">What to build</a><a href="#bonus">Bonus</a><a href="#judge">How we judge</a><a href="#submit">How to submit</a><a href="#rules">Rules</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyebrow">Destila · Take-home · Full Stack Engineer</span>
+<h1>Can we build what we <em>planned</em>?</h1>
+<p class="lede">Every month a factory makes a plan. Half the time, a missing part breaks it. Build the score that tells the CEO how much of the plan will really get built, and what to chase first to raise it. Then make it so clear that nobody needs it explained.</p>
+<div class="glance">
+<div><small>Time</small><strong>7 days</strong><br><span style="color:#A8A6A2;font-size:13px">about 2 days of focused work</span></div>
+<div><small>Data</small><strong>4 months</strong><br><span style="color:#A8A6A2;font-size:13px">2 past, this one, next one</span></div>
+<div><small>Heaviest weight</small><strong>Your score + your UI</strong><br><span style="color:#A8A6A2;font-size:13px">25 + 25 of 100 points</span></div>
+<div><small>AI tools</small><strong>Expected</strong><br><span style="color:#A8A6A2;font-size:13px">we judge how you use them</span></div>
+</div>
+</div></header>
+
+<section id="idea"><div class="wrap">
+<span class="num">01 · THE PROBLEM</span>
+<h2>Two questions, every morning</h2>
+<p class="sub">Destila builds the decision layer for factories. In a typical factory, the CEO and planning team ask two questions every day:</p>
+<div class="grid g2">
+<div class="card"><div class="ic">1</div><h3>“How much of this month's plan can we actually build on time?”</h3><p>One honest number per month, and per day, order and product, that holds up when the month ends.</p></div>
+<div class="card"><div class="ic">2</div><h3>“What one thing should we chase first to raise it?”</h3><p>A ranked list of actions (raise this PO, chase this supplier, clear this quality check) with the person who owns each.</p></div>
+</div>
+<div class="callout"><b>Your task:</b> design and build a <b>Plan Readiness Score</b>. We have built a first version ourselves. We want yours. You decide what the score means, which parameters go into it, and how to show it. The best candidates find parameters we have not thought of.</div>
+<h3 style="margin:30px 0 12px">Ideas to get you thinking (use, change or ignore)</h3>
+<div class="grid g3">
+<div class="card"><p>How fast has each supplier <b>really</b> delivered, compared with what they promised?</p></div>
+<div class="card"><p>A PO that is already 20 days old: is it closer to arriving, or a sign the supplier is stuck?</p></div>
+<div class="card"><p>Several parts on one PO arrive on the same truck. Does that change the odds?</p></div>
+<div class="card"><p>What does “ready” mean: received, passed quality, or in stores?</p></div>
+<div class="card"><p>Missing data (no stock record, no price): hide it, guess, or show it?</p></div>
+<div class="card"><p>Moving a hard build to next month raises this month's score. Is that fair?</p></div>
+</div>
+</div></section>
+
+<section id="primer"><div class="wrap">
+<span class="num">02 · FACTORY PRIMER</span>
+<h2>How a factory gets ready to build</h2>
+<p class="sub">Five minutes here will save you hours later.</p>
+<div class="flow">
+<div class="st"><small>Customer</small>Sales order</div><div class="ar">→</div>
+<div class="st"><small>Planning</small>Production plan</div><div class="ar">→</div>
+<div class="st"><small>BOM</small>Parts per product</div><div class="ar">→</div>
+<div class="st hl"><small>Procurement</small>Purchase order</div><div class="ar">→</div>
+<div class="st"><small>Supplier</small>Truck at gate</div><div class="ar">→</div>
+<div class="st"><small>Quality</small>IQC pass</div><div class="ar">→</div>
+<div class="st"><small>Stores → line</small>Build</div>
+</div>
+<div class="card" style="margin-top:18px;padding:6px 8px"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td><b>SO</b> sales order</td><td>A customer's order: which products, how many, by when, at what price</td></tr>
+<tr><td><b>FG</b> finished good</td><td>The product we build and sell, e.g. a 90 cm chimney</td></tr>
+<tr><td><b>RM</b> raw material</td><td>A part that goes into an FG: glass, motor, carton</td></tr>
+<tr><td><b>BOM</b> bill of materials</td><td>The list of parts and quantities needed for one FG</td></tr>
+<tr><td><b>Production plan</b></td><td>Which FG, for which SO, is built on which day, and how many</td></tr>
+<tr><td><b>PO</b> purchase order</td><td>Our order to a supplier for parts</td></tr>
+<tr><td><b>Lead time</b></td><td>Days from placing a PO until the part is usable</td></tr>
+<tr><td><b>Gate entry · GRN</b></td><td>The day the truck arrives · the day stock is booked in</td></tr>
+<tr><td><b>IQC</b> incoming quality check</td><td>Parts are checked; only passed parts can be used</td></tr>
+</table></div>
+<div class="callout"><b>The headache:</b> one product needs 15 to 25 parts from many suppliers. If <b>one</b> part is late, the build slips. Promised dates are often wrong, some POs are raised late, and some data is missing.</div>
+</div></section>
+
+<section id="gets"><div class="wrap">
+<span class="num">03 · WHAT YOU GET</span>
+<h2>Four months of factory data</h2>
+<p class="sub">In <code>data/tables/</code>. Orders and POs start in July 2026; the production plan covers October to January. “Today” in the data is <b>Tuesday, 15 December 2026</b>. The data is invented, with the patterns any factory has: supplier delays, approval waits, missing dates, split deliveries.</p>
+<div class="grid g4">
+<div class="card"><span class="pill">History</span><h3>October</h3><p>Learn how suppliers, buyers and stores really behave.</p></div>
+<div class="card"><span class="pill">History</span><h3>November</h3><p>Same, and your <b>back-test</b>: did your score predict what got built?</p></div>
+<div class="card" style="box-shadow:0 0 0 2px var(--brand),var(--card)"><span class="pill b">This month</span><h3>December</h3><p>Score it as of 15 Dec. Half the month has happened.</p></div>
+<div class="card"><span class="pill d">Next month</span><h3>January</h3><p>A <b>draft</b> plan. What should we start now?</p></div>
+</div>
+<h3 style="margin:34px 0 12px">Every file and column</h3>
+<details><summary>sales_orders.csv · sales_order_lines.csv <span>132 orders · 281 lines</span></summary><div class="in"><table>
+<tr><td><code>sales_orders</code></td><td>so_id, customer_id, created_at, due_date, salesperson_id, status</td></tr>
+<tr><td><code>sales_order_lines</code></td><td>so_line_id, so_id, fg_code, qty, unit_price</td></tr></table></div></details>
+<details><summary>production_plan.csv · production_actuals.csv <span>825 plan lines · 325 builds</span></summary><div class="in"><table>
+<tr><td><code>production_plan</code></td><td>plan_line_id, plan_version, plan_status (final / draft), build_date, so_id, fg_code, planned_qty</td></tr>
+<tr><td><code>production_actuals</code></td><td>build_date, so_id, fg_code, built_qty (up to 14 Dec)</td></tr></table></div></details>
+<details><summary>products.csv · bom.csv <span>90 products · 285 BOM lines</span></summary><div class="in"><table>
+<tr><td><code>products</code></td><td>product_code, name, type (FG / RM), category, uom</td></tr>
+<tr><td><code>bom</code></td><td>fg_code, rm_code, qty_per_fg, bom_version, bom_status (approved / pending)</td></tr></table></div></details>
+<details><summary>purchase_orders.csv · purchase_order_lines.csv <span>1,558 POs · 2,164 lines</span></summary><div class="in"><table>
+<tr><td><code>purchase_orders</code></td><td>po_id, vendor_id, buyer_id, so_id, created_at, approved_at (empty = not approved), currency, status</td></tr>
+<tr><td><code>purchase_order_lines</code></td><td>po_line_id, po_id, rm_code, qty, unit_price, promised_date, qty_received</td></tr></table></div></details>
+<details><summary>receipts.csv · quality_checks.csv <span>2,205 deliveries · 2,181 checks</span></summary><div class="in"><table>
+<tr><td><code>receipts</code></td><td>receipt_id, po_line_id, gate_date (may be empty), grn_date, qty</td></tr>
+<tr><td><code>quality_checks</code></td><td>receipt_id, checked_at, qty_passed, qty_rejected, checked_by</td></tr></table></div></details>
+<details><summary>inventory_snapshots.csv <span>14,512 rows · Mondays + 15 Dec</span></summary><div class="in"><table>
+<tr><td><code>inventory_snapshots</code></td><td>snapshot_date, rm_code, so_id (stock held for that order; empty = free stock), qty_usable</td></tr></table></div></details>
+<details><summary>customers.csv · vendors.csv · people.csv <span>7 · 32 · 18</span></summary><div class="in"><table>
+<tr><td><code>customers</code></td><td>customer_id, name, segment</td></tr>
+<tr><td><code>vendors</code></td><td>vendor_id, name, country, lane (Domestic / Import)</td></tr>
+<tr><td><code>people</code></td><td>person_id, name, department, role</td></tr></table></div></details>
+<p style="color:var(--muted);font-size:14px">CSV, UTF-8, with headers. Dates <code>YYYY-MM-DD</code>, times in India time, <code>unit_price</code> is always in rupees before tax; <code>currency</code> only shows how the supplier bills. <b>Messy on purpose:</b> expect gaps, duplicates and dates that disagree. Finding and handling them is part of the test.</p>
+</div></section>
+
+<section id="build"><div class="wrap">
+<span class="num">04 · WHAT TO BUILD</span>
+<h2>Four parts</h2>
+<p class="sub">Any stack. Ours is FastAPI + React + TypeScript + Postgres. Use it if you like; it is not required.</p>
+<div class="grid g2">
+<div class="card"><div class="ic">1</div><h3>The score engine</h3><p>Calculates your Plan Readiness Score per <b>month, day, order and product</b>, as of <b>any date</b> you pass in. Every number explainable: which parts hold it back, and why. Plus a ranked <b>chase list</b> with an owner for each action.</p></div>
+<div class="card"><div class="ic">2</div><h3>The screens</h3><p>A month view (score, value at risk, spread over days) · drill-down month → day → order → product → parts → PO → supplier, in a few clicks · the chase list · a <b>what-if</b>: what changes if a part arrives or a PO date moves.</p></div>
+<div class="card"><div class="ic">3</div><h3>The back-test</h3><p>Run your score <b>as of 1 November</b> using only data known then: the November final plan, plus POs, approvals, receipts and stock dated before 1 November. Compare with what was actually built in November. If you said 70%, did about 70% get built? Try 1 December too if you have time.</p></div>
+<div class="card"><div class="ic">4</div><h3>Engineering basics</h3><p>One-command start (<code>docker compose up</code> preferred) · a database (Postgres preferred, SQLite fine) · tests on the score maths · readable code.</p></div>
+</div>
+<div class="dark" style="margin-top:22px">
+<span class="eyebrow">The 10-second rule</span>
+<h3 style="font-size:26px;margin:8px 0 10px">A plant head must understand your screen in 10 seconds, without you.</h3>
+<div class="grid g3">
+<p><b style="color:#fff">Clear words.</b> No internal jargon, no label that needs a tooltip to make sense.</p>
+<p><b style="color:#fff">Numbers agree.</b> The same number is the same on every screen. Totals add up.</p>
+<p><b style="color:#fff">Readable when shared.</b> Big enough and high-contrast enough to read on a projector or a call.</p>
+</div>
+</div>
+</div></section>
+
+<section id="bonus"><div class="wrap">
+<span class="num">05 · BONUS · +15 POINTS</span>
+<h2>Make 518 problems easy to digest</h2>
+<p class="sub"><code>data/bonus/value_chain_inbox.csv</code> is an export of our Value Chain Inbox: every open problem between an order and the stores, one row per part per product per order. Today people scroll it in Excel. Build a screen that makes it easy: filters, dropdowns, grouping, expand and collapse, search, counts per stage and per owner.</p>
+<div class="grid g2">
+<div class="tree"><span class="k">Customer</span>
+ └─ <span class="k">Sales order</span>            <span class="m">due date, order value</span>
+     └─ <span class="k">Finished good</span>      <span class="m">build date, qty, value at risk</span>
+         └─ <span class="k">Raw material</span>   <span class="m">qty needed vs usable</span>
+             └─ <span class="k">Stage</span>      <span class="m">where it is stuck</span>
+                 └─ owner · days in stage
+                    root cause · severity</div>
+<div>
+<div class="flow" style="flex-direction:column;gap:8px">
+<div class="st"><small>Stages, in order</small>BOM not approved → PO not raised → PO awaiting approval → PO raised (with supplier) → Partly received → In quality check → Received, short</div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+<div class="card"><h3>The CEO asks</h3><p>Which customers and how much value are at risk? Which owner has the most?</p></div>
+<div class="card"><h3>A buyer asks</h3><p>What is mine, what is most urgent, and which supplier do I call first?</p></div>
+</div>
+</div>
+</div>
+<p style="color:var(--muted);font-size:14px;margin-top:12px">Columns: customer, so_id, so_due_date, so_value, fg_code, fg_name, build_date, planned_qty, value_at_risk, rm_code, rm_name, qty_needed, qty_usable, stage, owner, days_in_stage, root_cause, severity (Critical / Warning / Watch), vendor, po_id.</p>
+</div></section>
+
+<section id="judge"><div class="wrap">
+<span class="num">06 · HOW WE JUDGE</span>
+<h2>100 points, plus a 15-point bonus</h2>
+<div class="card">
+<div class="score"><div><b>Score logic and parameters</b><small>Clear meaning; well-argued parameters; at least one good idea we didn't give you; honest about limits</small></div><div class="bar"><i style="width:100%"></i></div><div class="pts">25</div></div>
+<div class="score"><div><b>UI: clear and intuitive</b><small>The 10-second rule; quick drill-down; numbers agree everywhere; readable when shared</small></div><div class="bar"><i style="width:100%"></i></div><div class="pts">25</div></div>
+<div class="score"><div><b>Back-test</b><small>Honest, on data known at the time; result explained; score improved because of it</small></div><div class="bar"><i style="width:60%"></i></div><div class="pts">15</div></div>
+<div class="score"><div><b>Engineering</b><small>Runs first time; clean API; tests on the maths; readable code</small></div><div class="bar"><i style="width:60%"></i></div><div class="pts">15</div></div>
+<div class="score"><div><b>Data handling</b><small>Found the data problems; handled them visibly, not silently</small></div><div class="bar"><i style="width:40%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b>AI use and communication</b><small>Real transcript; smart prompts; caught AI mistakes; clear docs and video</small></div><div class="bar"><i style="width:40%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b style="color:var(--brand-h)">Bonus: Value Chain Inbox</b><small>Easy to digest for both the CEO and a buyer</small></div><div class="bar"><i style="width:60%;background:var(--tan)"></i></div><div class="pts">+15</div></div>
+</div>
+</div></section>
+
+<section id="submit"><div class="wrap">
+<span class="num">07 · HOW TO SUBMIT</span>
+<h2>One shared folder</h2>
+<p class="sub">Copy <code>submission_template/</code> from this pack, rename it, put all your work in it, upload it to OneDrive or Google Drive, and share the link back with the Destila team.</p>
+<div class="grid g2">
+<div class="tree"><span class="k">Destila_FullStack_PriyaSharma_20261222/</span>
+├── <span class="k">00_SUBMISSION.txt</span>    <span class="m"># your details + every link</span>
+├── <span class="k">01_PARAMETERS.md</span>     <span class="m"># each parameter: what, why, how</span>
+├── <span class="k">02_DATA_NOTES.md</span>     <span class="m"># data problems found + fixes</span>
+├── <span class="k">03_BACKTEST.md</span>       <span class="m"># 1 Nov score vs November actuals</span>
+├── <span class="k">04_AI_USAGE.md</span>       <span class="m"># tools, key prompts, AI mistakes</span>
+├── <span class="k">05_ai_transcripts/</span>   <span class="m"># raw exports of your AI chats</span>
+├── <span class="k">06_video.mp4</span>         <span class="m"># 5 min max (or a link in 00)</span>
+├── <span class="k">07_screenshots/</span>      <span class="m"># 3-5 PNGs of your main screens</span>
+└── <span class="k">08_code.zip</span>          <span class="m"># all the code you wrote</span></div>
+<div class="grid" style="gap:12px">
+<div class="card"><h3>Naming</h3><p>Folder: <code>Destila_FullStack_FirstnameLastname_YYYYMMDD</code><br>GitHub repo: <code>destila-fullstack-firstname-lastname</code><br>Date = the day you submit.</p></div>
+<div class="card"><h3>Sharing</h3><p>Share the folder as “anyone with the link can view”, and send the link to the Destila team member in touch with you, within 7 days of receiving this pack.</p></div>
+<div class="card"><h3>The video (5 minutes max)</h3><p>The app working end to end, and why your score is right.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+<span class="num">08 · RULES</span>
+<h2>The fine print, short</h2>
+<div class="grid g2">
+<div class="card"><h3>AI tools are expected</h3><p>We judge how well you use them, not whether you did. Hiding AI use is a reason to reject.</p></div>
+<div class="card"><h3>Time</h3><p>7 calendar days from receiving this pack. Plan for about 2 days of focused work. A working, clear slice beats a big unfinished app.</p></div>
+<div class="card"><h3>Data</h3><p>Do not publish the data: keep <code>data/</code> out of your repo (add it to <code>.gitignore</code>). Delete it after the hiring process.</p></div>
+<div class="card"><h3>Your work</h3><p>You keep the rights to your code. We use your submission to assess you and will not use your code without your permission. We may already have, or later build, similar ideas on our own.</p></div>
+<div class="card"><h3>Stuck?</h3><p>Ship the smallest version that answers question 1 well, then add. Tell us what you would do next.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Destila · Full Stack Engineer take-home · December 2026. Good luck: we are excited to see how you think.</div></footer>
+
+<script>
+const links=[...document.querySelectorAll('nav.top a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
